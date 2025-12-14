@@ -1,0 +1,13 @@
+apiVersion: v2
+name: weather-proxy
+description: Weather Provider Proxy
+type: application
+version: 0.1.0
+appVersion: "1.0"
+
+dependencies:
+  - name: redis
+    version: 18.6.1
+    repository: https://charts.bitnami.com/bitnami
+
+

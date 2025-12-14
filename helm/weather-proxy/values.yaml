@@ -1,0 +1,51 @@
+replicaCount: 1
+
+image:
+  repository: 315510/weather-proxy
+  tag: dev
+  pullPolicy: Always
+
+env:
+  REDIS_HOST: redis-master
+  REDIS_PORT: "6379"
+  CACHE_TTL_SECONDS: "60"
+  RETRY_ATTEMPTS: "3"
+  RETRY_BACKOFF_MULTIPLIER: "1"
+  RETRY_BACKOFF_MIN: "1"
+  RETRY_BACKOFF_MAX: "10"
+
+service:
+  type: ClusterIP
+  port: 8000
+
+livenessProbe:
+  httpGet:
+    path: /health/live
+    port: 8000
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  timeoutSeconds: 2
+  failureThreshold: 3
+
+readinessProbe:
+  httpGet:
+    path: /health/ready
+    port: 8000
+  initialDelaySeconds: 5
+  periodSeconds: 10
+  timeoutSeconds: 2
+  failureThreshold: 3
+
+# Redis subchart configuration (Bitnami Redis)
+redis:
+  architecture: standalone
+  auth:
+    enabled: false
+  master:
+    persistence:
+      enabled: false
+
+
+
+
+

@@ -1,0 +1,13 @@
+replicaCount: 3
+image:
+  repository: 315510/weather-proxy
+  tag: main
+  pullPolicy: IfNotPresent
+env:
+  CACHE_TTL_SECONDS: 600
+  REDIS_HOST: redis
+  REDIS_PORT: 6379
+  RETRY_ATTEMPTS: 5
+  RETRY_BACKOFF_MULTIPLIER: 2
+  RETRY_BACKOFF_MIN: 2
+  RETRY_BACKOFF_MAX: 20
